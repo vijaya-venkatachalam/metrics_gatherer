@@ -5,21 +5,14 @@ The pinger sends JSON data that's decoded by the metrics-gatherer.
 
 This app uses eclipse mosquitto broker.
 
-          -                                                                           
-                          +---------+                                                 
-      +-------------------+proxy1   +--------------------+                           -
-      |                   +---------+                    |                            
-      |                                                  |                            
-+-----+-----+                                      +-----+-----+                      
-|           |                                      |           |                      
-| pinger    |         -                            | ponger    |                      
-|           |                                      |           |                      
-+-----+-----+                                      +-----+-----+                      
-      |                                                  |                            
-      |                   +----------+                   |                            
-      +-------------------+proxy2    +-------------------+                            
-                          +----------+                                                
-
+         +-------------+                             
+     ----|mosquitto-broker       +--------+          
+    /    +-------------+ \     __| proxy1 |-----\         
++-------------+      +------+/   +--------+  +------+
+|metrics-gatherer    |pinger|    +--------+  |ponger|
++-------------+      +------+    | proxy2 |  +------+
+                             \__ |        |---/                -                                                                           
+                                 +--------+
 # To bring the containers up, run
 docker compose up -d
 

@@ -4,11 +4,12 @@ The metrics-gatherer is a subscriber while the pinger app is the metrics publish
 The pinger sends JSON data that's decoded by the metrics-gatherer.
 
 This app uses eclipse mosquitto broker.
-                          _______ proxy1_______
-                         |                     |
-metrics-gatherer ---- pinger                  ponger
-                         |                     |
-                          ------- proxy2 ------
+
+       mosquitto       ______ proxy1______
+     /           \    |                   |
+metrics-gathr     pinger               ponger
+                      |                   |
+                      ------- proxy2 ------
 
 
 # To bring the containers up, run

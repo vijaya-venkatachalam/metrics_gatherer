@@ -1,0 +1,58 @@
+services:
+  ponger:
+    build: ./ponger
+    environment:
+      - PORT=8001
+    networks:
+      - mosquitto
+
+  proxy1:
+    build: ./proxy1
+    environment:
+      - PORT=8080
+    depends_on:
+      - ponger
+    networks:
+      - mosquitto
+
+  proxy2:
+    build: ./proxy2
+    environment:
+      - PORT=8080
+    depends_on:
+      - ponger
+    networks:
+      - mosquitto
+
+  pinger:
+    build: ./pinger
+    depends_on:
+      - proxy1
+      - proxy2
+      - mosquitto
+    networks:
+      - mosquitto
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - 1883:1883
+    volumes:
+      - ./mosquitto:/mosquitto
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - mosquitto
+
+  metrics-client:
+    build: ./metrics-client
+    depends_on:
+      - mosquitto
+      - pinger
+    networks:
+      - mosquitto
+
+networks:
+  mosquitto:
+    name: mosquitto
+    driver: bridge

@@ -1,9 +1,11 @@
 # metrics-gatherer
-This app uses MQTT to get the best path (host, port) and its rtt for reaching a server.
-The metrics-gatherer is a subscriber while the pinger app is the metrics publisher.
-The pinger sends JSON data that's decoded by the metrics-gatherer.
+This app uses MQTT to get the best path (host, port) metrics (rtt) for reaching
+"ponger" from "pinger".
 
-This app uses eclipse mosquitto broker.
+The metrics-gatherer uses pub/sub mechanism to get metrics from pinger.
+The pinger sends JSON data that's decoded by metrics-gatherer.
+
+This app uses eclipse mosquitto broker. See topology below.
 
 ```
        mosquitto       ______ proxy1______

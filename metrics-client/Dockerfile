@@ -1,4 +1,4 @@
-# Test web-app to use with Pluralsight courses and Docker Deep Dive book
+# start metrics client
 FROM python:3.12-slim
 
 COPY stats_sub.py ./

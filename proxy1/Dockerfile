@@ -1,4 +1,4 @@
-# Test web-app to use with Pluralsight courses and Docker Deep Dive book
+# start proxy1 (first path to ponger)
 FROM python:3.12-slim
 
 COPY proxy.py ./
